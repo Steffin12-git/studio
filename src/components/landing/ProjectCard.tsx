@@ -138,7 +138,7 @@ export function ProjectCard({ title, description, tags, image, githubUrl, detail
                                     src={img}
                                     alt={`${title} dashboard screenshot ${idx + 1}`}
                                     fill
-                                    className="object-contain"
+                                    className="object-scale-down"
                                 />
                             </div>
                         ))}
