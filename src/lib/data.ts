@@ -216,6 +216,47 @@ It achieved the best balance between precision and recall, ensuring that the mod
 - **Strategic Actions:** Recommendations included implementing employee recognition programs, creating clear career development paths, and offering retention incentives to at-risk employees.
 `
   },
+    {
+    title: 'Brazilian E-Commerce Data Pipeline - Olist',
+    description: 'End-to-End Azure Data Engineering Pipeline Using ADF, ADLS Gen2, Databricks, Synapse, and Power BI to process and visualize e-commerce data.',
+    tags: ['Azure', 'PySpark', 'Power BI', 'ADF', 'Databricks', 'Synapse'],
+    image: { id: "5", hint: "ecommerce pipeline" },
+    githubUrl: 'https://github.com/Steffin12-git/Brazilian-E-Commerce-project',
+    language: 'Azure',
+    detailedDescription: `
+### Project Overview
+This project demonstrates a complete cloud-based data engineering workflow using the Brazilian E-Commerce Public Dataset by Olist. It integrates multiple Azure services to ingest, transform, enrich, and visualize e-commerce data in a Medallion Architecture (Bronze → Silver → Gold). Data is ingested from various sources — GitHub, MySQL, MongoDB — and processed through a pipeline built using Azure Data Factory, Azure Databricks, Azure Synapse Analytics, and finally visualized in Power BI.
+
+### Technologies & Tools Used
+- **Cloud Platform:** Microsoft Azure
+- **Storage:** Azure Data Lake Storage Gen2
+- **Orchestration:** Azure Data Factory (ADF)
+- **Processing:** Azure Databricks with Apache Spark (PySpark)
+- **Data Warehouse:** Azure Synapse Analytics (Serverless SQL Pool)
+- **Visualization:** Power BI
+- **Databases:** MySQL & MongoDB
+- **Version Control:** GitHub
+
+### Medallion Architecture
+- **Bronze Layer:** Raw data ingestion from sources into ADLS.
+- **Silver Layer:** Cleaned, transformed, and enriched data from Databricks, stored in Parquet format.
+- **Gold Layer:** Aggregated, business-ready tables and views created in Synapse for reporting.
+
+### Data Pipeline Flow
+1. **Data Ingestion (ADF):** Dynamically copies raw data from GitHub (JSON metadata), MySQL, and MongoDB into the Bronze layer of ADLS.
+2. **Data Transformation (Databricks):** PySpark notebooks connect to ADLS, perform data cleaning, join multiple datasets (including enrichment from MongoDB), and write the final clean data to the Silver layer.
+3. **Data Modeling (Synapse Analytics):** A Serverless SQL Pool queries the Silver layer, creates views and aggregated tables, and saves the final business-ready data into the Gold layer.
+4. **Visualization (Power BI):** Connects to the Synapse Serverless SQL Endpoint to load data from the Gold layer, creating dashboards for KPIs on sales, delivery, payments, and customer satisfaction.
+
+### Key Learnings
+- Implementing a full Medallion Architecture on Azure.
+- Building dynamic data ingestion pipelines in Azure Data Factory.
+- Using Managed Identity for secure authentication between Azure services.
+- Performing large-scale data transformation with PySpark in Databricks.
+- Creating a Serverless SQL Data Warehouse with Synapse Analytics.
+- Connecting Power BI to Synapse for live, interactive analytics.
+`
+  },
   {
     title: 'EV Market Entry Strategy – Automotive Sector',
     description: 'Forecasted EV adoption and sales scenarios using SQL + CAGR/DAX, improving forecast accuracy by 30%. Created dashboards comparing state-wise penetration, competitor performance, and market trends. Delivered data-driven recommendations for a multimillion-dollar investment strategy.',
@@ -366,5 +407,7 @@ export const experienceData = [
     
 
 
+
+    
 
     

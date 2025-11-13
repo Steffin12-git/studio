@@ -23,6 +23,12 @@
       "description": "COVID-19 data pipeline and dashboard.",
       "imageUrl": "https://i.postimg.cc/tRxrZb3c/Epidemiological-Data-Pipeline-Dashboard-COVID-19-Project.png",
       "imageHint": "covid dashboard"
+    },
+    {
+      "id": "5",
+      "description": "Brazilian E-Commerce Data Pipeline using Azure.",
+      "imageUrl": "https://i.postimg.cc/P5gB1G2j/Brazilian-E-Commerce-Data-Pipeline.png",
+      "imageHint": "ecommerce pipeline"
     }
   ]
 }
