@@ -299,6 +299,46 @@ AtliQ Motors, an automotive giant from the USA, is planning to launch its best-s
 3. **Product & Support:** Deliver high-quality vehicles with robust after-sales service and customer support.
 `
   },
+  {
+    title: 'Bank Marketing Campaign – Term Deposit Prediction',
+    description: 'Analyzed 45,000+ customer interactions to predict term deposit subscriptions. Developed a lead-scoring model with XGBoost and a Power BI dashboard, improving campaign ROI with statistical and predictive insights.',
+    tags: ['Python', 'XGBoost', 'Power BI', 'FastAPI', 'Statistics'],
+    image: { id: "6", hint: "bank marketing" },
+    githubUrl: 'https://github.com/Steffin12-git/Marketing-Campaign-Optimization',
+    language: 'Python',
+    dashboardImage: 'https://raw.githubusercontent.com/Steffin12-git/Marketing-Campaign-Optimization/main/Images/Dashboard.png',
+    detailedDescription: `
+### Business Problem
+The bank invests heavily in outbound calling campaigns, but conversion rates remain low (~12%). They struggle with inefficient targeting, a lack of customer prioritization, high agent workload, and no deployable predictive system.
+
+### Phase 1 — Data Understanding & Profiling
+**Key Insights:** The \`duration\` feature was removed to prevent data leakage. The \`balance\` feature was heavily right-skewed and transformed using a log function. Highly correlated features (\`pdays\`, \`poutcome\`, \`previous\`) were engineered into a single \`was_contacted_before\` feature.
+
+### Phase 2 — Statistical Testing (Business-Driven)
+- **A/B Test (Contact Type):** Cellular contact (15% conversion) significantly outperformed Telephone (12%), with a p-value of 0.015.
+- **Chi-Square (Education):** Education level strongly influences subscription (p ≈ 1.63e-51), with Tertiary > Secondary > Primary.
+- **t-Test (Balance):** Subscribers maintain ~35% higher account balances (p < 0.001), indicating financial capacity is a key driver.
+- **ANOVA (Job Type & Call Duration):** Retired and unemployed groups engage longer, suggesting tailored call scripts for different segments.
+
+### Phase 3 — Predictive Modeling
+**Champion Model:** An XGBoost classifier (without the \`duration\` feature) was selected.
+- **AUC:** 0.807 (Validation), 0.805 (Test)
+- **Accuracy:** ~83%
+- **Top Predictors:** Previous campaign success, log-transformed balance, contact type, education, and housing loan status.
+
+### Phase 4 — Power BI Dashboard
+A multi-page dashboard was created to visualize:
+- **Campaign Overview:** Customer profiles, reach, conversions, and seasonality.
+- **Key Drivers:** Visual representations of all statistical test results.
+- **Predictive Insights:** Probability distributions, segment opportunity matrices, and key driver charts.
+
+### Phase 5 — FastAPI Deployment
+An API was built to serve the model for real-time predictions.
+- **/predict:** Scores a single customer via JSON input.
+- **/predict_batch:** Scores a batch of customers from a CSV file.
+- **Integration-Ready:** Designed for seamless use with Power BI, CRMs, or other internal tools.
+`
+  },
     {
     title: 'Epidemiological Data Pipeline & Dashboard – COVID-19 Project',
     description: 'Designed a real-time ETL pipeline with anomaly detection for clean COVID data ingestion. Built dashboards tracking infections, recoveries, and death trends across regions. Enabled early detection of spikes and trends for public health monitoring.',
