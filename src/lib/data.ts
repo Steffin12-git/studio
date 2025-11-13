@@ -152,71 +152,46 @@ export const techStackSkills = [
 
 export const projectsData = [
   {
-    title: 'Hospitality Revenue Analysis – AtliQ Grands',
-    description: 'Automated ETL pipelines with optimized SQL queries, reducing reporting cycle by 40%. Built KPI dashboards (ADR, RevPAR, occupancy) to optimize pricing and revenue decisions.',
-    tags: ['Power BI', 'SQL', 'Excel'],
-    image: { id: "1", hint: "Indian palace hotel" },
-    githubUrl: 'https://github.com/Steffin12-git/hospitality-revenue-analysis',
-    language: 'Power BI',
-    dashboardImage: 'https://raw.githubusercontent.com/Steffin12-git/hospitality-revenue-analysis/main/Dashboard_screenshot.png',
+    title: 'Bank Marketing Campaign – Term Deposit Prediction',
+    description: 'Analyzed 45,000+ customer interactions to predict term deposit subscriptions. Developed a lead-scoring model with XGBoost and a Power BI dashboard, improving campaign ROI with statistical and predictive insights.',
+    tags: ['Python', 'XGBoost', 'Power BI', 'FastAPI', 'Statistics'],
+    image: { id: "6", hint: "bank marketing" },
+    githubUrl: 'https://github.com/Steffin12-git/Marketing-Campaign-Optimization',
+    language: 'Python',
+    dashboardImage: 'https://raw.githubusercontent.com/Steffin12-git/Marketing-Campaign-Optimization/main/Images/Dashboard.png',
     detailedDescription: `
-### Problem Statement
-AtliQ Grands, a prestigious hotel chain, faced declining revenue and market share due to increased competition and inefficient decision-making. They needed a business intelligence solution to guide their strategy.
+### Business Problem
+The bank invests heavily in outbound calling campaigns, but conversion rates remain low (~12%). They struggle with inefficient targeting, a lack of customer prioritization, high agent workload, and no deployable predictive system.
 
-### My Role & Tasks
-As the data analyst, I was tasked to:
-- **Develop Key Metrics:** Established critical KPIs like ADR, RevPAR, Occupancy %, and Realisation %.
-- **Build a Power BI Dashboard:** Created an insightful dashboard based on stakeholder requirements to track performance.
-- **Derive Actionable Insights:** Analyzed the data to find opportunities for revenue growth and operational improvement.
+### Phase 1 — Data Understanding & Profiling
+**Key Insights:** The \`duration\` feature was removed to prevent data leakage. The \`balance\` feature was heavily right-skewed and transformed using a log function. Highly correlated features (\`pdays\`, \`poutcome\`, \`previous\`) were engineered into a single \`was_contacted_before\` feature.
 
-### Key Insights & Recommendations
-- **Insight 1: Static Pricing:** Noticed that pricing was the same for weekdays and weekends.
-  - **Action:** Recommended implementing a **dynamic pricing** strategy to increase revenue during high-demand weekend periods.
+### Phase 2 — Statistical Testing (Business-Driven)
+- **A/B Test (Contact Type):** Cellular contact (15% conversion) significantly outperformed Telephone (12%), with a p-value of 0.015.
+- **Chi-Square (Education):** Education level strongly influences subscription (p ≈ 1.63e-51), with Tertiary > Secondary > Primary.
+- **t-Test (Balance):** Subscribers maintain ~35% higher account balances (p < 0.001), indicating financial capacity is a key driver.
+- **ANOVA (Job Type & Call Duration):** Retired and unemployed groups engage longer, suggesting tailored call scripts for different segments.
 
-- **Insight 2: High Cancellations on Certain Platforms:** Some booking platforms had significantly higher cancellation rates.
-  - **Action:** Suggested optimizing OTA (Online Travel Agency) partnerships or enforcing stricter cancellation policies for underperforming platforms.
+### Phase 3 — Predictive Modeling
+**Champion Model:** An XGBoost classifier (without the \`duration\` feature) was selected.
+- **AUC:** 0.807 (Validation), 0.805 (Test)
+- **Accuracy:** ~83%
+- **Top Predictors:** Previous campaign success, log-transformed balance, contact type, education, and housing loan status.
 
-- **Insight 3: Top Performing Cities:** Mumbai and Hyderabad properties consistently outperformed others.
-  - **Action:** Advised using these properties as **benchmarks** to replicate their successful strategies across other locations.
+### Phase 4 — Power BI Dashboard
+A multi-page dashboard was created to visualize:
+- **Campaign Overview:** Customer profiles, reach, conversions, and seasonality.
+- **Key Drivers:** Visual representations of all statistical test results.
+- **Predictive Insights:** Probability distributions, segment opportunity matrices, and key driver charts.
 
-- **Insight 4: Revenue Driven by Luxury Segment:** The luxury hotel category generated 62% of the revenue despite having fewer properties.
-  - **Action:** Proposed creating **upselling strategies** and package deals to encourage guests to upgrade from Business to Luxury rooms.
+### Phase 5 — FastAPI Deployment
+An API was built to serve the model for real-time predictions.
+- **/predict:** Scores a single customer via JSON input.
+- **/predict_batch:** Scores a batch of customers from a CSV file.
+- **Integration-Ready:** Designed for seamless use with Power BI, CRMs, or other internal tools.
 `
   },
   {
-    title: 'Employee Churn Prediction – HR Analytics',
-    description: 'Processed 15,000+ HR records in BigQuery, ensuring high-quality datasets. Developed churn prediction model with Random Forest, flagging high-risk employees 25% earlier, helping reduce attrition costs. Interactive Looker Studio dashboard visualizing churn risk by department and employee segments.',
-    tags: ['BigQuery', 'PyCaret', 'Looker Studio'],
-    image: { id: "2", hint: "churn prediction" },
-    githubUrl: 'https://github.com/Steffin12-git/Employee-Churn-Analysis',
-    language: 'BigQuery',
-    dashboardImage: 'https://raw.githubusercontent.com/Steffin12-git/Employee-Churn-Analysis/main/Dashboard%20picture/Employee_Churn_Report-1.png',
-    detailedDescription: `
-### Problem Statement
-High employee turnover leads to significant business challenges, including increased hiring costs, productivity loss, and lowered morale. This project's goal was to build a predictive model that proactively identifies employees at risk of leaving and provides actionable insights for retention strategies.
-
-### Tech Stack & Workflow
-- **Data Storage & Querying:** Google BigQuery
-- **Modeling & Processing:** Python on Google Colab with PyCaret for AutoML.
-- **Visualization:** Google Looker Studio for the final dashboard.
-The workflow involved collecting and cleaning HR data in BigQuery, training multiple models using PyCaret's AutoML, selecting the best-performing model, and visualizing the predictions in a Looker Studio dashboard for HR teams.
-
-### Model Performance & Selection
-A **Random Forest Classifier** was chosen as the final model due to its superior performance.
-- **Accuracy:** 98%
-- **Precision:** 0.99
-- **Recall:** 0.95
-- **F1-Score:** 0.97
-It achieved the best balance between precision and recall, ensuring that the model could reliably identify at-risk employees without generating excessive false positives. The model demonstrated near-perfect separation on the ROC metric (AUC ≈ 0.99).
-
-### Key Insights & Recommendations
-- **Key Churn Drivers:** Job satisfaction, tenure, number of projects, and average monthly hours were the most predictive features for employee churn.
-- **Proactive Retention:** The model identified 7 high-risk employees in the pilot program, allowing HR to conduct targeted "stay interviews."
-- **Department Focus:** The dashboard highlighted that the **technical, support, and sales** departments had the highest concentration of at-risk employees.
-- **Strategic Actions:** Recommendations included implementing employee recognition programs, creating clear career development paths, and offering retention incentives to at-risk employees.
-`
-  },
-    {
     title: 'Brazilian E-Commerce Data Pipeline - Olist',
     description: 'End-to-End Azure Data Engineering Pipeline Using ADF, ADLS Gen2, Databricks, Synapse, and Power BI to process and visualize e-commerce data.',
     tags: ['Azure', 'PySpark', 'Power BI', 'ADF', 'Databricks', 'Synapse'],
@@ -258,6 +233,71 @@ This project demonstrates a complete cloud-based data engineering workflow using
 `
   },
   {
+    title: 'Hospitality Revenue Analysis – AtliQ Grands',
+    description: 'Automated ETL pipelines with optimized SQL queries, reducing reporting cycle by 40%. Built KPI dashboards (ADR, RevPAR, occupancy) to optimize pricing and revenue decisions.',
+    tags: ['Power BI', 'SQL', 'Excel'],
+    image: { id: "1", hint: "Indian palace hotel" },
+    githubUrl: 'https://github.com/Steffin12-git/hospitality-revenue-analysis',
+    language: 'Power BI',
+    dashboardImage: 'https://raw.githubusercontent.com/Steffin12-git/hospitality-revenue-analysis/main/Dashboard_screenshot.png',
+    detailedDescription: `
+### Problem Statement
+AtliQ Grands, a prestigious hotel chain, faced declining revenue and market share due to increased competition and inefficient decision-making. They needed a business intelligence solution to guide their strategy.
+
+### My Role & Tasks
+As the data analyst, I was tasked to:
+- **Develop Key Metrics:** Established critical KPIs like ADR, RevPAR, Occupancy %, and Realisation %.
+- **Build a Power BI Dashboard:** Created an insightful dashboard based on stakeholder requirements to track performance.
+- **Derive Actionable Insights:** Analyzed the data to find opportunities for revenue growth and operational improvement.
+
+### Key Insights & Recommendations
+- **Insight 1: Static Pricing:** Noticed that pricing was the same for weekdays and weekends.
+  - **Action:** Recommended implementing a **dynamic pricing** strategy to increase revenue during high-demand weekend periods.
+
+- **Insight 2: High Cancellations on Certain Platforms:** Some booking platforms had significantly higher cancellation rates.
+  - **Action:** Suggested optimizing OTA (Online Travel Agency) partnerships or enforcing stricter cancellation policies for underperforming platforms.
+
+- **Insight 3: Top Performing Cities:** Mumbai and Hyderabad properties consistently outperformed others.
+  - **Action:** Advised using these properties as **benchmarks** to replicate their successful strategies across other locations.
+
+- **Insight 4: Revenue Driven by Luxury Segment:** The luxury hotel category generated 62% of the revenue despite having fewer properties.
+  - **Action:** Proposed creating **upselling strategies** and package deals to encourage guests to upgrade from Business to Luxury rooms.
+`
+  },
+  {
+    title: 'Employee Churn Prediction – HR Analytics',
+    description: 'Processed 15,000+ HR records in BigQuery, ensuring high-quality datasets. Developed churn prediction model with Random Forest, flagging high-risk employees 25% earlier, helping reduce attrition costs. Interactive Looker Studio dashboard visualizing churn risk by department and employee segments.',
+    tags: ['BigQuery', 'PyCaret', 'Looker Studio'],
+    image: { id: "2", hint: "churn prediction" },
+    githubUrl: 'https://github.com/Steffin12-git/Employee-Churn-Analysis',
+    language: 'BigQuery',
+    dashboardImage: 'https://raw.githubusercontent.com/Steffin12-git/Employee-Churn-Analysis/main/Dashboard%20picture/Employee_Churn_Report-1.png',
+    detailedDescription: `
+### Problem Statement
+High employee turnover leads to significant business challenges, including increased hiring costs, productivity loss, and lowered morale. This project\'s goal was to build a predictive model that proactively identifies employees at risk of leaving and provides actionable insights for retention strategies.
+
+### Tech Stack & Workflow
+- **Data Storage & Querying:** Google BigQuery
+- **Modeling & Processing:** Python on Google Colab with PyCaret for AutoML.
+- **Visualization:** Google Looker Studio for the final dashboard.
+The workflow involved collecting and cleaning HR data in BigQuery, training multiple models using PyCaret\'s AutoML, selecting the best-performing model, and visualizing the predictions in a Looker Studio dashboard for HR teams.
+
+### Model Performance & Selection
+A **Random Forest Classifier** was chosen as the final model due to its superior performance.
+- **Accuracy:** 98%
+- **Precision:** 0.99
+- **Recall:** 0.95
+- **F1-Score:** 0.97
+It achieved the best balance between precision and recall, ensuring that the model could reliably identify at-risk employees without generating excessive false positives. The model demonstrated near-perfect separation on the ROC metric (AUC ≈ 0.99).
+
+### Key Insights & Recommendations
+- **Key Churn Drivers:** Job satisfaction, tenure, number of projects, and average monthly hours were the most predictive features for employee churn.
+- **Proactive Retention:** The model identified 7 high-risk employees in the pilot program, allowing HR to conduct targeted "stay interviews."
+- **Department Focus:** The dashboard highlighted that the **technical, support, and sales** departments had the highest concentration of at-risk employees.
+- **Strategic Actions:** Recommendations included implementing employee recognition programs, creating clear career development paths, and offering retention incentives to at-risk employees.
+`
+  },
+  {
     title: 'EV Market Entry Strategy – Automotive Sector',
     description: 'Forecasted EV adoption and sales scenarios using SQL + CAGR/DAX, improving forecast accuracy by 30%. Created dashboards comparing state-wise penetration, competitor performance, and market trends. Delivered data-driven recommendations for a multimillion-dollar investment strategy.',
     tags: ['Power BI', 'Excel', 'DAX'],
@@ -271,7 +311,7 @@ This project demonstrates a complete cloud-based data engineering workflow using
     ],
     detailedDescription: `
 ### Problem Statement
-AtliQ Motors, an automotive giant from the USA, is planning to launch its best-selling electric and hybrid vehicles in India. The task is to analyze the existing EV/Hybrid market in India, answer key research questions, and present the findings in a dashboard to support the company's expansion.
+AtliQ Motors, an automotive giant from the USA, is planning to launch its best-selling electric and hybrid vehicles in India. The task is to analyze the existing EV/Hybrid market in India, answer key research questions, and present the findings in a dashboard to support the company\'s expansion.
 
 ### Key Metrics & DAX Measures
 - **Penetration Rate:** Calculated the proportion of electric vehicles sold relative to total vehicle sales.
@@ -300,46 +340,6 @@ AtliQ Motors, an automotive giant from the USA, is planning to launch its best-s
 `
   },
   {
-    title: 'Bank Marketing Campaign – Term Deposit Prediction',
-    description: 'Analyzed 45,000+ customer interactions to predict term deposit subscriptions. Developed a lead-scoring model with XGBoost and a Power BI dashboard, improving campaign ROI with statistical and predictive insights.',
-    tags: ['Python', 'XGBoost', 'Power BI', 'FastAPI', 'Statistics'],
-    image: { id: "6", hint: "bank marketing" },
-    githubUrl: 'https://github.com/Steffin12-git/Marketing-Campaign-Optimization',
-    language: 'Python',
-    dashboardImage: 'https://raw.githubusercontent.com/Steffin12-git/Marketing-Campaign-Optimization/main/Images/Dashboard.png',
-    detailedDescription: `
-### Business Problem
-The bank invests heavily in outbound calling campaigns, but conversion rates remain low (~12%). They struggle with inefficient targeting, a lack of customer prioritization, high agent workload, and no deployable predictive system.
-
-### Phase 1 — Data Understanding & Profiling
-**Key Insights:** The \`duration\` feature was removed to prevent data leakage. The \`balance\` feature was heavily right-skewed and transformed using a log function. Highly correlated features (\`pdays\`, \`poutcome\`, \`previous\`) were engineered into a single \`was_contacted_before\` feature.
-
-### Phase 2 — Statistical Testing (Business-Driven)
-- **A/B Test (Contact Type):** Cellular contact (15% conversion) significantly outperformed Telephone (12%), with a p-value of 0.015.
-- **Chi-Square (Education):** Education level strongly influences subscription (p ≈ 1.63e-51), with Tertiary > Secondary > Primary.
-- **t-Test (Balance):** Subscribers maintain ~35% higher account balances (p < 0.001), indicating financial capacity is a key driver.
-- **ANOVA (Job Type & Call Duration):** Retired and unemployed groups engage longer, suggesting tailored call scripts for different segments.
-
-### Phase 3 — Predictive Modeling
-**Champion Model:** An XGBoost classifier (without the \`duration\` feature) was selected.
-- **AUC:** 0.807 (Validation), 0.805 (Test)
-- **Accuracy:** ~83%
-- **Top Predictors:** Previous campaign success, log-transformed balance, contact type, education, and housing loan status.
-
-### Phase 4 — Power BI Dashboard
-A multi-page dashboard was created to visualize:
-- **Campaign Overview:** Customer profiles, reach, conversions, and seasonality.
-- **Key Drivers:** Visual representations of all statistical test results.
-- **Predictive Insights:** Probability distributions, segment opportunity matrices, and key driver charts.
-
-### Phase 5 — FastAPI Deployment
-An API was built to serve the model for real-time predictions.
-- **/predict:** Scores a single customer via JSON input.
-- **/predict_batch:** Scores a batch of customers from a CSV file.
-- **Integration-Ready:** Designed for seamless use with Power BI, CRMs, or other internal tools.
-`
-  },
-    {
     title: 'Epidemiological Data Pipeline & Dashboard – COVID-19 Project',
     description: 'Designed a real-time ETL pipeline with anomaly detection for clean COVID data ingestion. Built dashboards tracking infections, recoveries, and death trends across regions. Enabled early detection of spikes and trends for public health monitoring.',
     tags: ['Python', 'SQLite', 'Power BI'],
@@ -360,7 +360,7 @@ This project provides a real-time automated COVID-19 tracking system. It leverag
 - **Automated Data Pipeline:** Fetches the latest global COVID-19 data from the disease.sh API every day.
 - **Data Logging:** Stores historical data in an SQLite database to track trends over time.
 - **Interactive Dashboard:** Visualizes key metrics such as cases, deaths, recoveries, and active cases by country.
-- **Global Monitoring:** A world map provides a clear geographical overview of the pandemic's impact.
+- **Global Monitoring:** A world map provides a clear geographical overview of the pandemic\'s impact.
 
 ### Conclusion
 This project is a strong showcase of end-to-end data skills, including:
