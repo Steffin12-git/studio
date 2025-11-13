@@ -133,12 +133,14 @@ export function ProjectCard({ title, description, tags, image, githubUrl, detail
                 <ScrollArea className="flex-1 overflow-y-auto">
                     <div className="p-6 space-y-6">
                         {dashboardImage && (Array.isArray(dashboardImage) ? dashboardImage : [dashboardImage]).map((img, idx) => (
-                            <div key={idx} className="relative aspect-video w-full overflow-hidden rounded-lg border border-white/10 shadow-lg">
+                            <div key={idx} className="relative w-full overflow-hidden rounded-lg border border-white/10 shadow-lg">
                                 <Image 
                                     src={img}
                                     alt={`${title} dashboard screenshot ${idx + 1}`}
-                                    fill
-                                    className="object-scale-down"
+                                    width={0}
+                                    height={0}
+                                    sizes="100vw"
+                                    className="h-auto w-full object-contain"
                                 />
                             </div>
                         ))}
