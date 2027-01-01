@@ -1,13 +1,13 @@
 
 import { Github, Linkedin, Briefcase, GraduationCap, Mail, Award, Database, BarChart, Settings, TestTube, Search, Users, GitBranch, Terminal, MessageSquare, Presentation } from "lucide-react";
-import { BigQueryIcon, SSMSIcon, PowerBiIcon } from "@/components/common/CustomIcons";
+import { BigQueryIcon, SSMSIcon, PowerBiIcon, LeetCodeIcon, HackerRankIcon } from "@/components/common/CustomIcons";
 import { FaPython, FaTable, FaFileExcel, FaGitAlt, FaJava, FaFigma, FaNodeJs, FaReact } from 'react-icons/fa';
 import { SiLooker, SiTableau, SiPandas, SiNumpy, SiJavascript, SiTypescript, SiExpress, SiPostman, SiHugo, SiMui, SiPenpot, SiMongodb } from 'react-icons/si';
 import { VscJson } from "react-icons/vsc";
 import { AiOutlineApi } from "react-icons/ai";
 import { BsDatabaseFill } from "react-icons/bs";
 
-export type IconType = React.ComponentType<{ className?: string }> | { type: 'img', src: string };
+export type IconType = React.ComponentType<{ className?: string }>;
 
 export const navLinks = [
   { name: 'Home', href: '#home' },
@@ -33,12 +33,12 @@ export const socialLinks: { name: string; url: string; icon: IconType }[] = [
     {
     name: 'LeetCode',
     url: 'https://leetcode.com/u/steffinthomas12/',
-    icon: { type: 'img', src: 'https://i.postimg.cc/KY3TCQfH/leetcode.png' },
+    icon: LeetCodeIcon,
   },
   {
     name: 'HackerRank',
     url: 'https://www.hackerrank.com/profile/steffinthomas12',
-    icon: { type: 'img', src: 'https://i.postimg.cc/6qJfMFNc/hackerrank.png' },
+    icon: HackerRankIcon,
   },
 ];
 

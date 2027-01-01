@@ -2,12 +2,12 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, X, Send, User, Loader2, MessageSquare } from 'lucide-react';
+import { Bot, X, Send, User, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { portfolioChatbot } from '@/ai/flows/portfolio-chatbot';
-import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { Avatar, AvatarFallback } from '../ui/avatar';
 import { cn } from '@/lib/utils';
 
 type Message = {
@@ -119,9 +119,9 @@ export default function Chatbot() {
                       </AvatarFallback>
                   </Avatar>
                   <div>
-                      <p className="text-sm font-semibold text-white">Clippy's Ghost</p>
+                      <p className="text-sm font-semibold text-white">Clippy&apos;s Ghost</p>
                       <p className="text-sm text-muted-foreground mt-1">
-                          Hello! I'm Steffin's AI assistant. How can I help you?
+                          Hello! I&apos;m Steffin&apos;s AI assistant. How can I help you?
                       </p>
                   </div>
               </div>
@@ -186,7 +186,7 @@ export default function Chatbot() {
             <header className="p-4 border-b border-white/20 flex items-center gap-3">
               <Bot className="h-7 w-7 text-white" />
               <h3 className="text-lg font-bold text-white font-headline">
-                Clippy's Ghost
+                Clippy&apos;s Ghost
               </h3>
             </header>
 
