@@ -21,16 +21,6 @@ export default function AtAGlance() {
           ))}
         </div>
 
-        <h3 className="mt-10 text-xl font-bold text-primary">Value to your team</h3>
-        <ul className="mt-4 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-          {atAGlance.offers.map((offer) => (
-            <li key={offer.title}>
-              <strong className="font-semibold">{offer.title}</strong>
-              <p className="mt-1 leading-relaxed text-foreground/80">{offer.text}</p>
-            </li>
-          ))}
-        </ul>
-
         <dl className="mt-10 grid gap-x-10 gap-y-6 border-t border-foreground/15 pt-8 sm:grid-cols-2 lg:grid-cols-3">
           {atAGlance.facts.map((fact) => (
             <div key={fact.label}>
@@ -39,6 +29,16 @@ export default function AtAGlance() {
             </div>
           ))}
         </dl>
+
+        <h3 className="mt-10 border-t border-foreground/15 pt-8 text-xl font-bold text-primary">Value to your team</h3>
+        <ul className="mt-4 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+          {atAGlance.offers.map((offer) => (
+            <li key={offer.title}>
+              <strong className="font-semibold">{offer.title}</strong>
+              <p className="mt-1 leading-relaxed text-foreground/80">{offer.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
