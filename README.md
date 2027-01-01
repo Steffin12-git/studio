@@ -1,25 +1,19 @@
-# 🌐 Steffin Thomas – Next.js & Genkit AI Portfolio
+# Steffin Thomas: Data Engineering Portfolio
 
-Welcome to my **personal portfolio website**! 🚀
+Portfolio of a data engineer: production work, data projects and skills. Built with Next.js 15, TypeScript and Tailwind CSS.
 
-This site is built with **Next.js 15 (App Router)**, **Tailwind CSS**, and **Google’s Genkit AI**.
-It serves as a central hub where I showcase my **projects, skills, certifications, and career journey** in a clean, professional, and interactive way.
-
-👉 **Live Website:** [steffinthomas.com](https://steffinthomas.com)
-👉 **Source Code:** [GitHub – studio](https://github.com/Steffin12-git/studio)
+**Live website:** [www.steffinthomas.com](https://www.steffinthomas.com)
 
 ---
 
 ## ✨ Features at a Glance
 
 * 🎨 **Modern, Responsive UI** – Optimized for all devices using Tailwind CSS & ShadCN UI
-* 🎥 **Smooth Animations** – Powered by Framer Motion for an engaging user experience
-* 🤖 **AI Chatbot** – Genkit + Gemini model answers questions about my projects and skills
+* 🤖 **AI Chatbot** – Genkit + Gemini model answers questions about my projects and skills (hidden for now, until its API key is ready)
 * 📂 **Easy Content Management** – Centralized data in `data.ts` for quick updates
-* 💼 **Project Showcase** – Interactive cards with details, tech stacks, and links
+* 💼 **Project Showcase** – Diagrams, dashboards, details and code links for each project
 * 📬 **Contact Form** – Integrated with EmailJS + validation using React Hook Form & Zod
 * 🖌️ **Customizable Theme** – Simple to adjust colors and styles with CSS variables
-* 🌌 **Animated Background** – Subtle gradient animation for a modern feel
 
 ---
 
@@ -39,7 +33,7 @@ It serves as a central hub where I showcase my **projects, skills, certification
 **UI & Interactivity:**
 
 * [Framer Motion](https://www.framer.com/motion/)
-* [Lucide React](https://lucide.dev/) & [React Icons](https://react-icons.github.io/react-icons/)
+* [Lucide React](https://lucide.dev/)
 
 **Forms:**
 
@@ -69,7 +63,6 @@ It serves as a central hub where I showcase my **projects, skills, certification
 │   │
 │   ├── app/                 # Next.js App Router setup
 │   │   ├── globals.css      # Global styles & theme
-│   │   ├── gradient.css     # Animated background
 │   │   ├── layout.tsx       # Root layout
 │   │   └── page.tsx         # Main landing page
 │   │
@@ -83,8 +76,6 @@ It serves as a central hub where I showcase my **projects, skills, certification
 │   │
 │   └── lib/                 # Utilities & Data
 │       ├── data.ts          # Centralized content (projects, skills, etc.)
-│       ├── placeholder-images.ts
-│       ├── placeholder-images.json
 │       └── utils.ts
 │
 ├── next.config.ts           # Next.js config
@@ -127,7 +118,7 @@ NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-*(EmailJS keys can be generated on their platform. For AI chatbot, generate a Gemini API key.)*
+*(The EmailJS IDs come from the EmailJS dashboard. Without them, the contact form opens the visitor's email app. For the AI chatbot, generate a Gemini API key.)*
 
 ### 5. Start Development Server
 
@@ -154,8 +145,8 @@ Open [http://localhost:9002](http://localhost:9002) in your browser.
 
 Want to collaborate or connect? Reach me here:
 
-* 📧 Email: [steffin.thomas545@gmail.com](mailto:steffin.thomas545@gmail.com)
-* 💼 LinkedIn: [linkedin.com/in/steffinthomas12](https://www.linkedin.com/in/steffinthomas12)
+* 📧 Email: [steffinthomas12@gmail.com](mailto:steffinthomas12@gmail.com)
+* 💼 LinkedIn: [linkedin.com/in/steffin-thomas-b85549260](https://www.linkedin.com/in/steffin-thomas-b85549260/)
 
 ---
 

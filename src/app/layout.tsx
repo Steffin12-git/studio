@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import './gradient.css';
 import { Toaster } from '@/components/ui/toaster';
-import '@fontsource/playfair-display'; // Supports weights 400-900
-import '@fontsource/pt-sans'; // Supports weights 400, 700
-import Chatbot from '@/components/common/Chatbot';
+import '@fontsource-variable/archivo/wdth.css';
+// The chatbot is hidden until its API key is ready. To show it, restore this line and <Chatbot /> below.
+// import Chatbot from '@/components/common/Chatbot';
 import Script from 'next/script';
 import { siteDescription, siteTitle, siteUrl } from '@/lib/site';
 
@@ -46,23 +45,10 @@ export default function RootLayout({
         </Script>
        </head>
        <body
-        className={`font-body antialiased relative`}
+        className="font-body antialiased"
       >
-        <div className="fixed inset-0 -z-20 h-full w-full bg-background">
-        </div>
-
-        {/* Animated Gradient Background */}
-        <div className="gradient-bg">
-          <div className="gradients-container">
-            <div className="g1"></div>
-            <div className="g2"></div>
-            <div className="g3"></div>
-            <div className="g4"></div>
-          </div>
-        </div>
-
-        <div className="relative z-10">{children}</div>
-        <Chatbot />
+        {children}
+        {/* <Chatbot /> */}
         <Toaster />
       </body>
     </html>

@@ -21,26 +21,10 @@ export default function Chatbot() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [showHint, setShowHint] = useState(false);
-  const [hasBeenOpened, setHasBeenOpened] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
-
-  // Show hint on initial load
-  useEffect(() => {
-    const hintTimer = setTimeout(() => setShowHint(true), 2500); // show after 2.5s
-    const hideTimer = setTimeout(() => setShowHint(false), 10000); // hide after 10s
-    return () => {
-      clearTimeout(hintTimer);
-      clearTimeout(hideTimer);
-    };
-  }, []);
 
   useEffect(() => {
     if (isOpen) {
-      if (!hasBeenOpened) {
-        setHasBeenOpened(true);
-      }
-      setShowHint(false); // Hide hint if user opens chat
       if (messages.length === 0) {
         setLoading(true);
         setTimeout(() => {
@@ -48,14 +32,14 @@ export default function Chatbot() {
             {
               role: 'model',
               content:
-                "Hi there! I'm Clippy's Ghost, Steffin's AI assistant. Ask me anything about his skills, projects, or experience!",
+                "Hi! I'm Steffin's AI assistant. Ask about Steffin's experience, projects or skills.",
             },
           ]);
           setLoading(false);
         }, 1000);
       }
     }
-  }, [isOpen, messages.length, hasBeenOpened]);
+  }, [isOpen, messages.length]);
 
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -100,53 +84,12 @@ export default function Chatbot() {
   return (
     <>
       <div className="fixed bottom-6 right-6 z-50 flex items-end gap-3">
-        <AnimatePresence>
-          {showHint && !isOpen && (
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 20 }}
-              transition={{ duration: 0.3 }}
-              className="relative bg-card/90 backdrop-blur-md text-card-foreground p-4 rounded-xl shadow-lg border border-white/10 cursor-pointer hover:scale-105 transition-transform max-w-xs"
-              onClick={() => setIsOpen(true)}
-            >
-              {/* Speech bubble arrow */}
-              <div className="absolute top-1/2 -right-2 w-0 h-0 border-t-8 border-t-transparent border-b-8 border-b-transparent border-l-8 border-l-card/90"></div>
-              
-              <div className="flex items-start gap-3">
-                  <Avatar className="w-8 h-8 border-2 border-primary flex-shrink-0">
-                      <AvatarFallback>
-                          <Bot size={20} />
-                      </AvatarFallback>
-                  </Avatar>
-                  <div>
-                      <p className="text-sm font-semibold text-white">Clippy&apos;s Ghost</p>
-                      <p className="text-sm text-muted-foreground mt-1">
-                          Hello! I&apos;m Steffin&apos;s AI assistant. How can I help you?
-                      </p>
-                  </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-        <motion.div
-          animate={!hasBeenOpened ? {
-            scale: [1, 1.1, 1, 1.1, 1, 1],
-            rotate: [0, -5, 5, -5, 5, 0],
-          } : {}}
-          transition={!hasBeenOpened ? {
-            duration: 1.5,
-            ease: 'easeInOut',
-            delay: 2.5,
-            repeat: 2,
-            repeatDelay: 4,
-          } : {}}
-        >
+        <div>
           <Button
             onClick={() => setIsOpen(!isOpen)}
             size="icon"
-            className="rounded-full w-16 h-16 bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg transform-gpu transition-all duration-300 hover:scale-110"
-            aria-label="Toggle Chatbot"
+            className="rounded-full w-14 h-14 bg-primary text-primary-foreground hover:bg-primary/85 shadow-lg transform-gpu transition-all duration-300 hover:scale-110"
+            aria-label={isOpen ? 'Close chat' : 'Ask about Steffin'}
           >
             <AnimatePresence mode="wait">
               {isOpen ? (
@@ -157,7 +100,7 @@ export default function Chatbot() {
                   exit={{ scale: 0.5, rotate: 90 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <X className="h-8 w-8" />
+                  <X className="h-6 w-6" />
                 </motion.div>
               ) : (
                 <motion.div
@@ -167,12 +110,12 @@ export default function Chatbot() {
                   exit={{ scale: 0.5, rotate: -90 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <Bot className="h-8 w-8" />
+                  <Bot className="h-6 w-6" />
                 </motion.div>
               )}
             </AnimatePresence>
           </Button>
-        </motion.div>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -182,12 +125,12 @@ export default function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.9 }}
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            className="fixed bottom-24 right-6 z-50 w-[90vw] max-w-sm h-[70vh] max-h-[600px] bg-gray-900/80 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/20 flex flex-col"
+            className="fixed bottom-24 right-6 z-50 w-[90vw] max-w-sm h-[70vh] max-h-[600px] bg-card rounded-lg shadow-2xl border flex flex-col"
           >
-            <header className="p-4 border-b border-white/20 flex items-center gap-3">
-              <Bot className="h-7 w-7 text-white" />
-              <h3 className="text-lg font-bold text-white font-headline">
-                Clippy&apos;s Ghost
+            <header className="p-4 border-b border-border flex items-center gap-3">
+              <Bot className="h-7 w-7" />
+              <h3 className="text-lg font-bold">
+                Ask about Steffin
               </h3>
             </header>
 
@@ -213,13 +156,13 @@ export default function Chatbot() {
                         'rounded-xl px-4 py-2 max-w-[80%]',
                         message.role === 'user'
                           ? 'bg-primary text-primary-foreground'
-                          : 'bg-gray-800/80 text-white'
+                          : 'bg-muted text-foreground'
                       )}
                     >
                       <p className="text-sm lg:text-base">{message.content}</p>
                     </div>
                     {message.role === 'user' && (
-                      <Avatar className="w-8 h-8 border-2 border-gray-500">
+                      <Avatar className="w-8 h-8 border-2 border-border">
                         <AvatarFallback>
                           <User size={20} />
                         </AvatarFallback>
@@ -234,7 +177,7 @@ export default function Chatbot() {
                         <Bot size={20} />
                       </AvatarFallback>
                     </Avatar>
-                    <div className="rounded-xl px-4 py-2 bg-gray-800/80 text-white">
+                    <div className="rounded-xl px-4 py-2 bg-muted text-foreground">
                       <Loader2 className="h-5 w-5 animate-spin" />
                     </div>
                   </div>
@@ -242,7 +185,7 @@ export default function Chatbot() {
               </div>
             </ScrollArea>
 
-            <footer className="p-4 border-t border-white/20">
+            <footer className="p-4 border-t border-border">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -254,8 +197,9 @@ export default function Chatbot() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask a question..."
+                  aria-label="Your question"
                   maxLength={MAX_QUERY_LENGTH}
-                  className="bg-gray-800/80 border-gray-600 text-white focus:ring-accent"
+                  className="bg-card"
                   autoFocus
                 />
                 <Button

@@ -19,8 +19,7 @@ const config = {
     },
     extend: {
       fontFamily: {
-        body: ['PT Sans', 'sans-serif'],
-        headline: ['Playfair Display', 'serif'],
+        body: ['Archivo Variable', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

@@ -1,80 +1,54 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { Menu, X, Rocket } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { useEffect, useState } from 'react';
 import { navLinks } from '@/lib/data';
 import { cn } from '@/lib/utils';
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [active, setActive] = useState('');
 
+  // The section that crosses the upper middle of the screen is the active one.
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const href = `#${entry.target.id}`;
+          setActive((current) => (entry.isIntersecting ? href : current === href ? '' : current));
+        }
+      },
+      { rootMargin: '-40% 0px -59% 0px' }
+    );
+    for (const link of navLinks) {
+      const section = document.querySelector(link.href);
+      if (section) observer.observe(section);
+    }
+    return () => observer.disconnect();
   }, []);
 
-  const NavLinks = ({ isMobile = false }) => (
-    <nav className={cn('flex items-center gap-2', isMobile ? 'flex-col items-start w-full' : 'flex-row')}>
-      {navLinks.map((link) => (
-        <Button
-          key={link.name}
-          variant="link"
-          asChild
-          className={cn(
-            'text-gray-200 hover:text-white font-semibold text-base transition-colors duration-300',
-            'hover:no-underline hover:bg-white/10 rounded-md',
-            isMobile && 'w-full justify-start text-lg py-4 px-4'
-          )}
-          onClick={() => isMobile && setIsMobileMenuOpen(false)}
-        >
-          <Link href={link.href}>{link.name}</Link>
-        </Button>
-      ))}
-    </nav>
-  );
-
   return (
-    <header
-      className={cn(
-        'sticky top-0 z-50 w-full transition-all duration-300 ease-in-out',
-        scrolled ? 'bg-black/30 backdrop-blur-lg border-b border-white/10' : 'bg-transparent'
-      )}
-    >
-      <div className="container mx-auto flex h-20 items-center justify-between px-4">
-        <Link href="#home" className="flex items-center gap-3 group">
-          <div className="p-2 bg-white/90 rounded-full group-hover:rotate-[360deg] transition-transform duration-500 ease-in-out">
-            <Rocket className="h-6 w-6 text-gray-800" />
-          </div>
-          <span className="text-2xl font-bold font-headline text-white">Steffin Thomas</span>
-        </Link>
-        
-        <div className="hidden md:flex bg-black/20 border border-white/10 rounded-full px-2 py-1">
-          <NavLinks />
-        </div>
-
-        <div className="md:hidden">
-          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-white hover:bg-white/10">
-                <Menu />
-                <span className="sr-only">Open menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[80vw] p-4 pt-16 bg-gray-900/90 backdrop-blur-xl border-l border-white/20 text-white">
-                <SheetHeader>
-                  <SheetTitle className="sr-only">Navigation</SheetTitle>
-                </SheetHeader>
-                <NavLinks isMobile />
-            </SheetContent>
-          </Sheet>
-        </div>
+    <header className="header-fade fixed inset-x-0 top-0 z-40">
+      <div aria-hidden="true" className="read-progress" />
+      <div className="page flex items-center justify-between gap-4 py-3 md:py-4">
+        <a href="#home" className="text-lg font-extrabold tracking-tight [font-stretch:125%]" aria-label="Steffin Thomas, back to top">
+          <span className="sm:hidden">ST</span>
+          <span className="hidden sm:inline">Steffin Thomas</span>
+        </a>
+        {/* Six links do not fit on a phone. Expertise is the next section there, so its link is hidden. */}
+        <nav aria-label="Main" className="-mr-2 flex">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              aria-current={active === link.href ? 'true' : undefined}
+              className={cn(
+                'rounded-full px-2.5 py-2 text-sm font-medium transition-colors hover:text-primary max-sm:first:hidden sm:px-4 sm:text-[0.95rem]',
+                active === link.href ? 'text-primary' : 'text-foreground/80'
+              )}
+            >
+              {link.name}
+            </a>
+          ))}
+        </nav>
       </div>
     </header>
   );

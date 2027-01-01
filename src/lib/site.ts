@@ -1,3 +1,3 @@
 export const siteUrl = 'https://www.steffinthomas.com';
-export const siteTitle = 'Steffin Thomas | Data Analyst Portfolio';
-export const siteDescription = 'A professional portfolio showcasing the projects and skills of Steffin Thomas, a results-driven Data Analyst.';
+export const siteTitle = 'Steffin Thomas | AI Data Engineer and Data Analyst in India';
+export const siteDescription = 'AI Data Engineer in Kerala, India, open to remote and hybrid roles. Works with Python, SQL, AWS, BigQuery, dbt, Power BI and RAG. See projects and CV.';

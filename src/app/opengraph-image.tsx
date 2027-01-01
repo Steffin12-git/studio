@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { about } from '@/lib/data';
 import { siteTitle } from '@/lib/site';
 
 // The preview picture shown when the site link is shared.
@@ -18,14 +19,14 @@ export default function OpengraphImage() {
           justifyContent: 'center',
           padding: 96,
           color: 'white',
-          backgroundColor: '#0b0b14',
-          backgroundImage: 'linear-gradient(135deg, #0b0b14 35%, #4b1a80 75%, #0e7490 100%)',
+          backgroundColor: '#0b0914',
+          backgroundImage: 'linear-gradient(100deg, #6d28d9 -30%, #0b0914 45%, #0b0914 60%, #0f766e 130%)',
         }}
       >
         <div style={{ fontSize: 96, fontWeight: 700 }}>Steffin Thomas</div>
-        <div style={{ fontSize: 48, marginTop: 16 }}>Data Analyst</div>
-        <div style={{ fontSize: 32, marginTop: 40, color: '#d1d5db' }}>
-          Python | SQL | Power BI | Tableau | Excel
+        <div style={{ fontSize: 48, marginTop: 16 }}>{about.role}</div>
+        <div style={{ fontSize: 32, marginTop: 40, color: '#45e0d6' }}>
+          Python, SQL, dbt, BigQuery, AWS, Power BI, RAG
         </div>
       </div>
     ),

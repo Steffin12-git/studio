@@ -4,32 +4,29 @@
 
 @layer base {
   :root {
-    /* Dark Mode ("Midnight Orbit" theme) */
-    --background: 210 17% 12%; /* Darker midnight blue */
-    --foreground: 210 20% 92%;
-    --card: 210 17% 15%;
-    --card-foreground: 210 20% 92%;
-    --popover: 210 17% 10%;
-    --popover-foreground: 210 20% 92%;
-    --primary: 181 70% 55%; /* Bright Teal */
-    --primary-foreground: 210 17% 10%;
-    --secondary: 210 17% 25%;
-    --secondary-foreground: 210 20% 92%;
-    --muted: 210 17% 25%;
-    --muted-foreground: 210 20% 65%;
-    --accent: 181 70% 55%; /* Bright Teal */
-    --accent-foreground: 210 17% 10%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 210 17% 22%;
-    --input: 210 17% 22%;
-    --ring: 181 70% 55%;
+    color-scheme: dark;
+    --background: 255 38% 5%;
+    --foreground: 250 30% 95%;
+    --card: 253 28% 9%;
+    --card-foreground: 250 30% 95%;
+    --popover: 253 28% 9%;
+    --popover-foreground: 250 30% 95%;
+    --primary: 176 72% 58%; /* Teal: ordered data, links, actions */
+    --primary-foreground: 255 45% 7%;
+    --secondary: 252 22% 15%;
+    --secondary-foreground: 250 30% 95%;
+    --muted: 252 22% 15%;
+    --muted-foreground: 250 14% 71%;
+    --accent: 270 92% 74%; /* Violet: raw or rejected data */
+    --accent-foreground: 255 45% 7%;
+    --destructive: 352 85% 68%;
+    --destructive-foreground: 255 45% 7%;
+    --border: 252 18% 19%;
+    --input: 252 14% 38%;
+    --ring: 176 72% 58%;
+    --radius: 0.75rem;
   }
 
-  /* This is where a .dark class would go if we were supporting both light and dark modes */
-}
-
-@layer base {
   * {
     @apply border-border;
   }
@@ -39,5 +36,205 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  h1,
+  h2 {
+    font-stretch: 125%;
+    text-wrap: balance;
+  }
+  h3 {
+    font-stretch: 112%;
+  }
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12;
+  }
+  .text-link {
+    @apply font-medium text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary;
+  }
+  .section-title {
+    @apply text-[clamp(2rem,4.2vw,3.5rem)] font-extrabold leading-[1.05] tracking-[-0.03em];
+  }
+}
+
+.hero-glow {
+  background:
+    radial-gradient(45% 60% at 0% 10%, hsl(272 90% 45% / 0.3), transparent),
+    radial-gradient(45% 65% at 88% 42%, hsl(178 85% 38% / 0.24), transparent);
+}
+.section-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, black 16rem, black calc(100% - 16rem), transparent);
+  background:
+    radial-gradient(38rem 30rem at 0% 20%, hsl(272 90% 45% / 0.17), transparent),
+    radial-gradient(44rem 34rem at 100% 75%, hsl(178 85% 38% / 0.14), transparent);
+}
+
+/* Blurs what passes under the header, without a hard edge. */
+.header-fade::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -1.5rem;
+  z-index: -1;
+  pointer-events: none;
+  backdrop-filter: blur(14px);
+  background: linear-gradient(hsl(var(--background) / 0.75), transparent);
+  mask-image: linear-gradient(black 55%, transparent);
+}
+
+/* Panel surface: violet raw data on one side, teal ordered data on the other. */
+.role-panel,
+.data-panel {
+  background:
+    radial-gradient(70% 90% at 0% 0%, hsl(272 90% 50% / 0.24), transparent),
+    radial-gradient(75% 100% at 100% 100%, hsl(178 85% 40% / 0.2), transparent),
+    hsl(var(--card));
+}
+.role-panel {
+  position: relative;
+  box-shadow: 0 -0.5rem 1.5rem hsl(var(--background) / 0.45);
+}
+@media (min-width: 1280px) and (min-height: 850px) {
+  .role-panel {
+    position: sticky;
+    min-height: 35rem; /* Equal heights, so the panels leave at the same time. */
+    top: calc(4.75rem + var(--index) * 4rem);
+    /* All panels leave the screen together, so the last one never covers the names above it. */
+    margin-bottom: calc((var(--count) - 1 - var(--index)) * 4rem);
+  }
+  .role-panel:not(:first-child) {
+    margin-top: calc((var(--index) - var(--count)) * 4rem);
+  }
+}
+
+.edge-fade {
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+}
+.finale-fade {
+  opacity: 0.75;
+  mask-image: linear-gradient(transparent, black 25%, black 35%, transparent 75%);
+}
+
+/* Movement inside the role pictures. */
+.bar,
+.float,
+.pulse {
+  transform-box: fill-box;
+  animation: 3.6s ease-in-out infinite alternate;
+}
+.bar {
+  transform-origin: bottom;
+  animation-name: bar;
+}
+.float {
+  animation-name: float;
+}
+.pulse {
+  transform-origin: center;
+  animation-name: pulse-ring;
+  animation-duration: 1.8s;
+}
+@keyframes bar {
+  from {
+    transform: scaleY(0.88);
+  }
+}
+@keyframes float {
+  from {
+    transform: translateY(5px);
+  }
+  to {
+    transform: translateY(-5px);
+  }
+}
+@keyframes pulse-ring {
+  from {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+}
+
+.marquee {
+  animation: marquee 50s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Dots of data moving along the diagram lines. */
+.flow-dot {
+  stroke-dasharray: 1 99;
+  animation: flow 3.2s linear infinite;
+}
+@keyframes flow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* A thin line at the top shows how far the reader is. */
+.read-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    transform-origin: left;
+    background: linear-gradient(90deg, hsl(var(--accent)), hsl(var(--primary)));
+    animation: read-progress linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes read-progress {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
+/* Content rises as it scrolls into view. Browsers without support show it as is. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    @keyframes reveal {
+      from {
+        opacity: 0.1;
+        transform: translateY(70px);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bar,
+  .float,
+  .pulse,
+  .marquee {
+    animation: none;
+  }
+  .flow-dot {
+    display: none;
   }
 }
