@@ -99,6 +99,7 @@ export function ProjectCard({ title, description, tags, image, githubUrl, detail
             src={placeholderImage.imageUrl}
             alt={title}
             fill
+            sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
             data-ai-hint={placeholderImage.imageHint}
           />
@@ -136,10 +137,10 @@ export function ProjectCard({ title, description, tags, image, githubUrl, detail
                             <div key={idx} className="relative w-full overflow-hidden rounded-lg border border-white/10 shadow-lg">
                                 <Image 
                                     src={img}
-                                    alt={`${title} dashboard screenshot ${idx + 1}`}
+                                    alt={`${title} screenshot ${idx + 1}`}
                                     width={0}
                                     height={0}
-                                    sizes="100vw"
+                                    sizes="(min-width: 896px) 896px, 100vw"
                                     className="h-auto w-full object-contain"
                                 />
                             </div>

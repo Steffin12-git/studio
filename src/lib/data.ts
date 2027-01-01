@@ -158,7 +158,7 @@ export const projectsData = [
     image: { id: "6", hint: "bank marketing" },
     githubUrl: 'https://github.com/Steffin12-git/Marketing-Campaign-Optimization',
     language: 'Python',
-    dashboardImage: 'https://raw.githubusercontent.com/Steffin12-git/Marketing-Campaign-Optimization/main/Images/Dashboard.png',
+    dashboardImage: '/images/projects/bank-marketing-features.webp',
     detailedDescription: `
 ### Business Problem
 The bank invests heavily in outbound calling campaigns, but conversion rates remain low (~12%). They struggle with inefficient targeting, a lack of customer prioritization, high agent workload, and no deployable predictive system.
@@ -239,7 +239,7 @@ This project demonstrates a complete cloud-based data engineering workflow using
     image: { id: "1", hint: "Indian palace hotel" },
     githubUrl: 'https://github.com/Steffin12-git/hospitality-revenue-analysis',
     language: 'Power BI',
-    dashboardImage: 'https://raw.githubusercontent.com/Steffin12-git/hospitality-revenue-analysis/main/Dashboard_screenshot.png',
+    dashboardImage: '/images/projects/atliq-grands-dashboard.webp',
     detailedDescription: `
 ### Problem Statement
 AtliQ Grands, a prestigious hotel chain, faced declining revenue and market share due to increased competition and inefficient decision-making. They needed a business intelligence solution to guide their strategy.
@@ -271,7 +271,7 @@ As the data analyst, I was tasked to:
     image: { id: "2", hint: "churn prediction" },
     githubUrl: 'https://github.com/Steffin12-git/Employee-Churn-Analysis',
     language: 'BigQuery',
-    dashboardImage: 'https://raw.githubusercontent.com/Steffin12-git/Employee-Churn-Analysis/main/Dashboard%20picture/Employee_Churn_Report-1.png',
+    dashboardImage: '/images/projects/employee-churn-dashboard.webp',
     detailedDescription: `
 ### Problem Statement
 High employee turnover leads to significant business challenges, including increased hiring costs, productivity loss, and lowered morale. This project\'s goal was to build a predictive model that proactively identifies employees at risk of leaving and provides actionable insights for retention strategies.
@@ -305,9 +305,9 @@ It achieved the best balance between precision and recall, ensuring that the mod
     githubUrl: 'https://github.com/Steffin12-git/Automotive_project',
     language: 'Power BI',
     dashboardImage: [
-        'https://i.postimg.cc/BvfNwcvC/Main-dashboard-1.png',
-        'https://i.postimg.cc/Y2DRww90/Main-dashboard-2.png',
-        'https://i.postimg.cc/Z5px3BLv/Main-dashboard-3.png'
+        '/images/projects/ev-market-dashboard-1.webp',
+        '/images/projects/ev-market-dashboard-2.webp',
+        '/images/projects/ev-market-dashboard-3.webp'
     ],
     detailedDescription: `
 ### Problem Statement
@@ -346,7 +346,7 @@ AtliQ Motors, an automotive giant from the USA, is planning to launch its best-s
     image: { id: "4", hint: "covid dashboard" },
     githubUrl: 'https://github.com/Steffin12-git/Live-Covid19-Project',
     language: 'Python',
-    dashboardImage: 'https://raw.githubusercontent.com/Steffin12-git/Live-Covid19-Project/main/Dashboard.png',
+    dashboardImage: '/images/projects/covid-pipeline-dashboard.webp',
     detailedDescription: `
 ### Project Overview
 This project provides a real-time automated COVID-19 tracking system. It leverages public health data APIs and automates the full ETL workflow—from extraction to visualization—offering an interactive Power BI dashboard for global monitoring.

@@ -62,6 +62,8 @@ It serves as a central hub where I showcase my **projects, skills, certification
 ├── src/
 │   ├── ai/                  # Genkit AI chatbot logic
 │   │   ├── flows/portfolio-chatbot.ts
+│   │   ├── chat-limits.ts   # Chatbot message limits
+│   │   ├── rate-limit.ts
 │   │   ├── genkit.ts
 │   │   └── portfolio-context.ts
 │   │
@@ -77,7 +79,6 @@ It serves as a central hub where I showcase my **projects, skills, certification
 │   │   └── ui/              # ShadCN primitives
 │   │
 │   ├── hooks/               # Custom React hooks
-│   │   ├── use-mobile.tsx
 │   │   └── use-toast.ts
 │   │
 │   └── lib/                 # Utilities & Data

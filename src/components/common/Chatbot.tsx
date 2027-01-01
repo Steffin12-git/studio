@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { portfolioChatbot } from '@/ai/flows/portfolio-chatbot';
+import { MAX_HISTORY_MESSAGES, MAX_QUERY_LENGTH } from '@/ai/chat-limits';
 import { Avatar, AvatarFallback } from '../ui/avatar';
 import { cn } from '@/lib/utils';
 
@@ -79,7 +80,7 @@ export default function Chatbot() {
     try {
       const result = await portfolioChatbot({
         query: input,
-        history: messages,
+        history: messages.slice(-MAX_HISTORY_MESSAGES),
       });
       const modelMessage: Message = { role: 'model', content: result.answer };
       setMessages((prev) => [...prev, modelMessage]);
@@ -253,6 +254,7 @@ export default function Chatbot() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask a question..."
+                  maxLength={MAX_QUERY_LENGTH}
                   className="bg-gray-800/80 border-gray-600 text-white focus:ring-accent"
                   autoFocus
                 />
