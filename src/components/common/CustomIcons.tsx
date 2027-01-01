@@ -9,11 +9,11 @@ type IconProps = { className?: string };
 
 // These logos are dark PNGs, so they are inverted for the dark theme.
 export const LeetCodeIcon = ({ className }: IconProps) => (
-  <Image src="https://i.postimg.cc/KY3TCQfH/leetcode.png" alt="LeetCode icon" width={20} height={20} className={cn('invert', className)} />
+  <Image src="/images/icons/leetcode.png" alt="LeetCode icon" width={20} height={20} className={cn('invert', className)} />
 );
 
 export const HackerRankIcon = ({ className }: IconProps) => (
-  <Image src="https://i.postimg.cc/6qJfMFNc/hackerrank.png" alt="HackerRank icon" width={20} height={20} className={cn('invert', className)} />
+  <Image src="/images/icons/hackerrank.png" alt="HackerRank icon" width={20} height={20} className={cn('invert', className)} />
 );
 
 export const BigQueryIcon = (props: React.SVGProps<SVGSVGElement>) => (

@@ -4,13 +4,23 @@ import './gradient.css';
 import { Toaster } from '@/components/ui/toaster';
 import '@fontsource/playfair-display'; // Supports weights 400-900
 import '@fontsource/pt-sans'; // Supports weights 400, 700
-import Image from 'next/image';
 import Chatbot from '@/components/common/Chatbot';
 import Script from 'next/script';
+import { siteDescription, siteTitle, siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Steffin Thomas | Data Analyst Portfolio',
-  description: 'A professional portfolio showcasing the projects and skills of Steffin Thomas, a results-driven Data Analyst.',
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: 'Steffin Thomas',
+    title: siteTitle,
+    description: siteDescription,
+  },
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({

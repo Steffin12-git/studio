@@ -10,10 +10,13 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
+import { headers } from 'next/headers';
 import { portfolioContext } from '@/ai/portfolio-context';
+import { MAX_HISTORY_MESSAGES, MAX_HISTORY_MESSAGE_LENGTH, MAX_QUERY_LENGTH } from '@/ai/chat-limits';
+import { allowRequest } from '@/ai/rate-limit';
 
 const PortfolioChatbotInputSchema = z.object({
-  query: z.string().describe('The user\'s question about the portfolio.'),
+  query: z.string().trim().min(1).max(MAX_QUERY_LENGTH).describe('The user\'s question about the portfolio.'),
   history: z.array(z.object({
     role: z.enum(['user', 'model']),
     content: z.string(),
@@ -27,7 +30,25 @@ const PortfolioChatbotOutputSchema = z.object({
 export type PortfolioChatbotOutput = z.infer<typeof PortfolioChatbotOutputSchema>;
 
 export async function portfolioChatbot(input: PortfolioChatbotInput): Promise<PortfolioChatbotOutput> {
-  return portfolioChatbotFlow(input);
+  // Anyone can call this endpoint directly, so check everything here as well as
+  // in the chat window.
+  const { query, history = [] } = PortfolioChatbotInputSchema.parse(input);
+
+  // Vercel sets this header itself, so visitors cannot fake it there.
+  const visitor = (await headers()).get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
+  if (!allowRequest(visitor)) {
+    return {
+      answer: "I've reached my message limit for now. Please try again later, or use the contact form to reach Steffin directly.",
+    };
+  }
+
+  return portfolioChatbotFlow({
+    query,
+    history: history.slice(-MAX_HISTORY_MESSAGES).map((message) => ({
+      role: message.role,
+      content: message.content.slice(0, MAX_HISTORY_MESSAGE_LENGTH),
+    })),
+  });
 }
 
 // The prompt template needs more than the public input: the portfolio context,
