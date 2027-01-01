@@ -3,9 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
-import { Send, Mail, Linkedin, Github, Loader2 } from 'lucide-react';
 import emailjs from '@emailjs/browser';
-import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -19,31 +17,50 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import Link from 'next/link';
-import { AnimatedTitle } from '../common/AnimatedTitle';
+import { email, resumeUrl, socialLinks } from '@/lib/data';
+import { CopyEmail } from '../common/CopyEmail';
+import { Section } from '../common/Section';
+import { DataField } from './DataField';
 
 const formSchema = z.object({
-  name: z.string().min(2, {
+  name: z.string().trim().min(2, {
     message: 'Name must be at least 2 characters.',
   }),
-  email: z.string().email({
+  email: z.string().trim().email({
     message: 'Please enter a valid email address.',
   }),
-  message: z.string().min(10, {
+  message: z.string().trim().min(10, {
     message: 'Message must be at least 10 characters.',
   }),
 });
 
-const contactLinks = [
-    { name: 'Email', value: 'steffinthomas12@gmail.com', href: 'mailto:steffinthomas12@gmail.com', icon: Mail},
-    { name: 'LinkedIn', value: 'linkedin.com/in/steffin-thomas-b85549260', href: 'https://linkedin.com/in/steffin-thomas-b85549260', icon: Linkedin},
-    { name: 'GitHub', value: 'github.com/Steffin12-git', href: 'https://github.com/Steffin12-git', icon: Github},
-]
+
+type Message = z.infer<typeof formSchema>;
+
+// EmailJS sends each message to Steffin's Gmail. These IDs are made to be public.
+const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+// Without the IDs, the message opens in the visitor's own email app instead of being lost.
+function openEmailApp({ name, email: from, message }: Message) {
+  const subject = encodeURIComponent(`Portfolio message from ${name}`);
+  const body = encodeURIComponent(`${message}\n\n${name}\n${from}`);
+  window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+}
+
+function RequiredLabel({ children }: { children: string }) {
+  return (
+    <FormLabel>
+      {children}
+      <span aria-hidden="true" className="ml-1 text-destructive">*</span>
+    </FormLabel>
+  );
+}
 
 export default function Contact() {
   const { toast } = useToast();
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<Message>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
@@ -52,130 +69,127 @@ export default function Contact() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    setIsSubmitting(true);
-    
-    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!;
-    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!;
-    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!;
+  const { isSubmitting } = form.formState;
 
-    const templateParams = {
-        from_name: values.name,
-        from_email: values.email,
-        to_name: 'Steffin Thomas',
-        message: values.message,
-    };
-
-    emailjs.send(serviceId, templateId, templateParams, publicKey)
-      .then((response) => {
-        console.log('SUCCESS!', response.status, response.text);
-        toast({
-          title: 'Message Sent!',
-          description: "Thanks for reaching out. I'll get back to you soon.",
-        });
-        form.reset();
-      })
-      .catch((err) => {
-        console.error('FAILED...', err);
-        toast({
-            title: 'Uh oh! Something went wrong.',
-            description: 'There was a problem sending your message. Please try again later.',
-            variant: 'destructive',
-          });
-      })
-      .finally(() => {
-        setIsSubmitting(false);
+  async function onSubmit(values: Message, event?: React.BaseSyntheticEvent) {
+    // Hidden from people. Only automated spam ticks it.
+    if (new FormData(event?.target).has('botcheck')) return;
+    if (!serviceId || !templateId || !publicKey) {
+      openEmailApp(values);
+      return;
+    }
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          // The template reads name and email. Reply-To lets a reply go to the sender.
+          name: values.name,
+          email: values.email,
+          from_name: values.name,
+          from_email: values.email,
+          reply_to: values.email,
+          title: `Portfolio message from ${values.name}`,
+          to_name: 'Steffin Thomas',
+          // The sender is also in the text, so it is never lost if the template changes.
+          message: `${values.message}\n\nFrom: ${values.name} (${values.email})`,
+        },
+        publicKey
+      );
+      toast({
+        title: 'Message sent',
+        description: 'Thank you for your message. You will get a reply soon.',
       });
+      form.reset();
+    } catch (error) {
+      console.error('Contact form error:', error);
+      toast({
+        title: 'Message not sent',
+        description: `Please try again, or send an email to ${email}.`,
+        variant: 'destructive',
+      });
+    }
   }
 
   return (
-        <div className="container mx-auto bg-card/50 backdrop-blur-md p-8 md-p-12 rounded-2xl border border-white/10 shadow-xl">
-            <div className="text-center">
-                <AnimatedTitle text="Get In Touch" />
-                <p className="mt-4 text-base text-muted-foreground max-w-2xl mx-auto lg:text-lg">
-                Have a question or want to work together? Drop me a message!
-                </p>
-            </div>
-            <div className="mx-auto mt-16 grid max-w-5xl grid-cols-1 md:grid-cols-2 gap-12">
-                <div className="bg-card/70 p-8 rounded-lg border border-white/10 shadow-lg">
-                    <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                        <FormField
-                        control={form.control}
-                        name="name"
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormLabel className="text-muted-foreground lg:text-sm">Name</FormLabel>
-                            <FormControl>
-                                <Input placeholder="Your Name" {...field} className="bg-background/80 border-border text-foreground focus:ring-accent lg:text-sm" />
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
-                        <FormField
-                        control={form.control}
-                        name="email"
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormLabel className="text-muted-foreground lg:text-sm">Email</FormLabel>
-                            <FormControl>
-                                <Input placeholder="your.email@example.com" {...field} className="bg-background/80 border-border text-foreground focus:ring-accent lg:text-sm"/>
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
-                        <FormField
-                        control={form.control}
-                        name="message"
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormLabel className="text-muted-foreground lg:text-sm">Message</FormLabel>
-                            <FormControl>
-                                <Textarea
-                                placeholder="Tell me what's on your mind..."
-                                className="min-h-[120px] bg-background/80 border-border text-foreground focus:ring-accent lg:text-sm"
-                                {...field}
-                                />
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
-                        <div className="text-center pt-2">
-                        <Button type="submit" size="lg" className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg group w-full px-8 py-3 text-lg lg:text-xl lg:py-3" disabled={isSubmitting}>
-                            {isSubmitting ? (
-                                <>
-                                <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Sending...
-                                </>
-                            ) : (
-                                <>
-                                Send Message <Send className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                                </>
-                            )}
-                        </Button>
-                        </div>
-                    </form>
-                    </Form>
-                </div>
-                <div className="space-y-6">
-                    <h3 className="text-xl font-bold text-white lg:text-2xl">Quick Contact</h3>
-                    {contactLinks.map(link => (
-                        <div key={link.name} className="flex items-start gap-4 p-4 rounded-lg bg-card/70 border border-white/10 shadow-lg">
-                            <div className="bg-secondary p-3 rounded-full">
-                                <link.icon className="h-6 w-6 text-white" />
-                            </div>
-                            <div>
-                                <h4 className="font-semibold text-white lg:text-xl">{link.name}</h4>
-                                <Link href={link.href} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-white transition-colors break-all lg:text-base">
-                                    {link.value}
-                                </Link>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
+    <Section
+      id="contact"
+      title="Let's talk"
+      intro="Have a role, a project or a data challenge in mind? Send a message."
+      backdrop={<DataField className="finale-fade" />}
+    >
+      <div className="mb-14 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <a href={`mailto:${email}`} className="break-all text-[clamp(1.25rem,2.2vw,1.875rem)] font-bold leading-tight tracking-tight transition-colors [font-stretch:112%] hover:text-primary">
+          {email}
+        </a>
+        <CopyEmail email={email} />
       </div>
+      <div className="grid gap-12 md:grid-cols-[1fr_18rem]">
+        <Form {...form}>
+          <form noValidate onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <p className="text-sm text-muted-foreground">
+              Fields marked <span className="text-destructive">*</span> are required.
+            </p>
+            <input type="checkbox" name="botcheck" tabIndex={-1} aria-hidden="true" className="hidden" />
+            <div className="grid gap-6 sm:grid-cols-2">
+              <FormField
+                control={form.control}
+                name="name"
+                render={({ field }) => (
+                  <FormItem>
+                    <RequiredLabel>Name</RequiredLabel>
+                    <FormControl>
+                      <Input aria-required autoComplete="name" className="bg-card" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <RequiredLabel>Email</RequiredLabel>
+                    <FormControl>
+                      <Input aria-required type="email" autoComplete="email" className="bg-card" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+            <FormField
+              control={form.control}
+              name="message"
+              render={({ field }) => (
+                <FormItem>
+                  <RequiredLabel>Message</RequiredLabel>
+                  <FormControl>
+                    <Textarea aria-required className="min-h-[140px] bg-card" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <Button type="submit" size="lg" className="rounded-full text-base font-semibold" disabled={isSubmitting}>
+              {isSubmitting ? 'Sending...' : 'Send message'}
+            </Button>
+          </form>
+        </Form>
+        <div>
+          <h3 className="font-semibold">Online profiles</h3>
+          <ul className="mt-3 space-y-1">
+            {[{ name: 'CV', url: resumeUrl }, ...socialLinks].map((link) => (
+              <li key={link.name}>
+                <a href={link.url} target="_blank" rel="noopener noreferrer" className="text-link inline-block py-1">
+                  {link.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Section>
   );
 }
