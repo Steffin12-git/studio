@@ -30,9 +30,20 @@ export async function portfolioChatbot(input: PortfolioChatbotInput): Promise<Po
   return portfolioChatbotFlow(input);
 }
 
+// The prompt template needs more than the public input: the portfolio context,
+// and an isUser flag because Handlebars cannot compare strings.
+const PromptInputSchema = z.object({
+  query: z.string(),
+  context: z.string(),
+  history: z.array(z.object({
+    content: z.string(),
+    isUser: z.boolean(),
+  })).optional(),
+});
+
 const prompt = ai.definePrompt({
   name: 'portfolioChatbotPrompt',
-  input: { schema: PortfolioChatbotInputSchema },
+  input: { schema: PromptInputSchema },
   output: { schema: PortfolioChatbotOutputSchema },
   prompt: `You are an AI assistant for Steffin Thomas, a Data Analyst. Your name is "Clippy's Ghost".
 You are friendly, helpful, and a little bit enthusiastic.
@@ -51,8 +62,7 @@ HISTORY:
 {{#each history}}
 {{#if isUser}}
 User: {{{content}}}
-{{/if}}
-{{#if isModel}}
+{{else}}
 Clippy's Ghost: {{{content}}}
 {{/if}}
 {{/each}}
@@ -69,15 +79,14 @@ const portfolioChatbotFlow = ai.defineFlow(
     outputSchema: PortfolioChatbotOutputSchema,
   },
   async (input) => {
-    // Augment history with boolean flags for Handlebars
+    // Augment history with a role flag for Handlebars
     const history = input.history?.map(message => ({
-        ...message,
+        content: message.content,
         isUser: message.role === 'user',
-        isModel: message.role === 'model',
     }));
 
     const { output } = await prompt({
-        ...input,
+        query: input.query,
         history,
         context: portfolioContext,
     });

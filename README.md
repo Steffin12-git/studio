@@ -2,7 +2,7 @@
 
 Welcome to my **personal portfolio website**! 🚀
 
-This site is built with **Next.js 14 (App Router)**, **Tailwind CSS**, and **Google’s Genkit AI**.
+This site is built with **Next.js 15 (App Router)**, **Tailwind CSS**, and **Google’s Genkit AI**.
 It serves as a central hub where I showcase my **projects, skills, certifications, and career journey** in a clean, professional, and interactive way.
 
 👉 **Live Website:** [steffinthomas.com](https://steffinthomas.com)
@@ -27,7 +27,7 @@ It serves as a central hub where I showcase my **projects, skills, certification
 
 **Frontend:**
 
-* [Next.js 14](https://nextjs.org/) (App Router)
+* [Next.js 15](https://nextjs.org/) (App Router)
 * [Tailwind CSS](https://tailwindcss.com/)
 * [ShadCN UI](https://ui.shadcn.com/)
 
@@ -86,7 +86,6 @@ It serves as a central hub where I showcase my **projects, skills, certification
 │       ├── placeholder-images.json
 │       └── utils.ts
 │
-├── .env.local.example       # Example environment variables
 ├── next.config.ts           # Next.js config
 ├── package.json             # Dependencies
 └── tsconfig.json            # TypeScript config
@@ -100,7 +99,7 @@ Follow these steps to run the project locally:
 
 ### 1. Prerequisites
 
-* Node.js v18+
+* Node.js v20.9+
 * npm or yarn installed
 
 ### 2. Clone the Repository
@@ -124,7 +123,7 @@ Create a `.env` file in the root directory and add:
 NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
 NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
 NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
-GENKIT_API_KEY=your_gemini_api_key
+GEMINI_API_KEY=your_gemini_api_key
 ```
 
 *(EmailJS keys can be generated on their platform. For AI chatbot, generate a Gemini API key.)*
